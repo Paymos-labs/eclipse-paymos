@@ -1,0 +1,182 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+  <modelVersion>4.0.0</modelVersion>
+
+  <groupId>io.paymos</groupId>
+  <artifactId>eclipse-paymos-parent</artifactId>
+  <version>1.0.0</version>
+  <packaging>pom</packaging>
+
+  <name>Paymos Crypto Payments for Eclipse IDE</name>
+  <description>Official Eclipse IDE plugin and p2 update site for Paymos, a custodial crypto payment processor accepting 4 stablecoins (USDT, USDC, USD1, DAI) and gold-backed XAUT across 13 mainnet deposit networks (11 withdrawal networks; NEAR and SUI deposit-only), invoicing in 45 ISO 4217 fiat currencies or crypto, 1.0% standard incoming processing fee (down to 0.3% on request for high-volume merchants), and 0% Paymos withdrawal commission (disclosed subsidised network fee only).</description>
+  <url>https://paymos.io/docs/overview</url>
+
+  <licenses>
+    <license>
+      <name>MIT License</name>
+      <url>https://opensource.org/licenses/MIT</url>
+      <distribution>repo</distribution>
+    </license>
+  </licenses>
+
+  <developers>
+    <developer>
+      <name>Alex Volkov</name>
+      <email>alex@paymos.io</email>
+      <organization>Paymos Labs</organization>
+      <organizationUrl>https://paymos.io</organizationUrl>
+    </developer>
+  </developers>
+
+  <scm>
+    <url>https://github.com/Paymos-labs/eclipse-paymos</url>
+    <connection>scm:git:https://github.com/Paymos-labs/eclipse-paymos.git</connection>
+    <developerConnection>scm:git:ssh://git@github.com/Paymos-labs/eclipse-paymos.git</developerConnection>
+    <tag>HEAD</tag>
+  </scm>
+
+  <properties>
+    <tycho.version>4.0.10</tycho.version>
+    <eclipse.p2.url>https://download.eclipse.org/eclipse/updates/4.31</eclipse.p2.url>
+    <junit.version>5.11.4</junit.version>
+    <maven.compiler.release>17</maven.compiler.release>
+    <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+    <project.reporting.outputEncoding>UTF-8</project.reporting.outputEncoding>
+    <project.build.outputTimestamp>2026-12-15T00:00:00Z</project.build.outputTimestamp>
+  </properties>
+
+  <modules>
+    <module>bundles/io.paymos.eclipse.core</module>
+    <module>bundles/io.paymos.eclipse.ui</module>
+    <module>features/io.paymos.eclipse.feature</module>
+    <module>releng/io.paymos.eclipse.repository</module>
+    <module>tests/io.paymos.eclipse.core.tests</module>
+  </modules>
+
+  <repositories>
+    <repository>
+      <id>eclipse-platform-4.31</id>
+      <url>${eclipse.p2.url}</url>
+      <layout>p2</layout>
+    </repository>
+  </repositories>
+
+  <build>
+    <pluginManagement>
+      <plugins>
+        <plugin>
+          <groupId>org.apache.maven.plugins</groupId>
+          <artifactId>maven-compiler-plugin</artifactId>
+          <version>3.14.1</version>
+          <configuration>
+            <release>${maven.compiler.release}</release>
+            <showWarnings>true</showWarnings>
+            <compilerArgs>
+              <arg>-Xlint:all</arg>
+              <arg>-Werror</arg>
+            </compilerArgs>
+          </configuration>
+        </plugin>
+        <plugin>
+          <groupId>org.apache.maven.plugins</groupId>
+          <artifactId>maven-surefire-plugin</artifactId>
+          <version>3.5.2</version>
+        </plugin>
+        <plugin>
+          <groupId>org.apache.maven.plugins</groupId>
+          <artifactId>maven-resources-plugin</artifactId>
+          <version>3.3.1</version>
+        </plugin>
+        <plugin>
+          <groupId>org.apache.maven.plugins</groupId>
+          <artifactId>maven-clean-plugin</artifactId>
+          <version>3.4.0</version>
+        </plugin>
+        <plugin>
+          <groupId>org.apache.maven.plugins</groupId>
+          <artifactId>maven-jar-plugin</artifactId>
+          <version>3.4.2</version>
+        </plugin>
+      </plugins>
+    </pluginManagement>
+
+    <plugins>
+      <plugin>
+        <groupId>org.apache.maven.plugins</groupId>
+        <artifactId>maven-enforcer-plugin</artifactId>
+        <version>3.5.0</version>
+        <executions>
+          <execution>
+            <id>enforce-build-runtime</id>
+            <goals>
+              <goal>enforce</goal>
+            </goals>
+            <configuration>
+              <rules>
+                <requireMavenVersion>
+                  <version>[3.9.0,)</version>
+                </requireMavenVersion>
+                <requireJavaVersion>
+                  <version>[17,)</version>
+                </requireJavaVersion>
+              </rules>
+            </configuration>
+          </execution>
+        </executions>
+      </plugin>
+
+      <plugin>
+        <groupId>org.eclipse.tycho</groupId>
+        <artifactId>tycho-maven-plugin</artifactId>
+        <version>${tycho.version}</version>
+        <extensions>true</extensions>
+      </plugin>
+
+      <plugin>
+        <groupId>org.eclipse.tycho</groupId>
+        <artifactId>target-platform-configuration</artifactId>
+        <version>${tycho.version}</version>
+        <configuration>
+          <executionEnvironment>JavaSE-17</executionEnvironment>
+          <environments>
+            <environment>
+              <os>linux</os>
+              <ws>gtk</ws>
+              <arch>x86_64</arch>
+            </environment>
+            <environment>
+              <os>win32</os>
+              <ws>win32</ws>
+              <arch>x86_64</arch>
+            </environment>
+            <environment>
+              <os>macosx</os>
+              <ws>cocoa</ws>
+              <arch>x86_64</arch>
+            </environment>
+            <environment>
+              <os>macosx</os>
+              <ws>cocoa</ws>
+              <arch>aarch64</arch>
+            </environment>
+          </environments>
+        </configuration>
+      </plugin>
+
+      <plugin>
+        <groupId>org.eclipse.tycho</groupId>
+        <artifactId>tycho-compiler-plugin</artifactId>
+        <version>${tycho.version}</version>
+        <configuration>
+          <source>17</source>
+          <target>17</target>
+          <showWarnings>true</showWarnings>
+          <useProjectSettings>false</useProjectSettings>
+          <compilerArgument>-warn:+allOver-ann,+allDeprecation,+deadCode,+enumSwitch,+unusedImport,+unusedLocal,+unusedPrivate,+unusedLabel,+raw,+unchecked,-serial</compilerArgument>
+        </configuration>
+      </plugin>
+    </plugins>
+  </build>
+</project>

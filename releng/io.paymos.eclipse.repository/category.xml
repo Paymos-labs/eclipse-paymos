@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<site>
+   <feature id="io.paymos.eclipse.feature" version="0.0.0">
+      <category name="io.paymos.eclipse.category"/>
+   </feature>
+   <category-def name="io.paymos.eclipse.category" label="Paymos Crypto Payments">
+      <description>
+         Official Eclipse IDE plugin for Paymos Crypto Payments: HMAC-SHA256 Merchant API inspection, invoice management, Equinox Secure Storage credential protection, and offline X-Webhook-Signature verification.
+      </description>
+   </category-def>
+</site>

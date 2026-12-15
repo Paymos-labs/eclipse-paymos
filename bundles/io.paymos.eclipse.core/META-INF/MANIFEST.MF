@@ -1,0 +1,9 @@
+Manifest-Version: 1.0
+Bundle-ManifestVersion: 2
+Bundle-Name: Paymos Crypto Payments Core
+Bundle-SymbolicName: io.paymos.eclipse.core
+Bundle-Version: 1.0.0
+Bundle-Vendor: Paymos Labs
+Automatic-Module-Name: io.paymos.eclipse.core
+Bundle-RequiredExecutionEnvironment: JavaSE-17
+Export-Package: io.paymos.eclipse.core;version="1.0.0"

@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<feature
+      id="io.paymos.eclipse.feature"
+      label="Paymos Crypto Payments for Eclipse IDE"
+      version="1.0.0"
+      provider-name="Paymos Labs">
+
+   <description url="https://paymos.io/docs/overview">
+      Official Eclipse IDE plugin for Paymos, a custodial crypto payment processor accepting 4 stablecoins (USDT, USDC, USD1, DAI) and gold-backed XAUT across 13 mainnet deposit networks (11 withdrawal networks; NEAR and SUI are deposit-only), invoicing in 45 ISO 4217 fiat currencies or crypto, 1.0% standard incoming processing fee (configurable 0-100% payer pass-through; down to 0.3% on request for high-volume merchants), and 0% Paymos withdrawal commission (disclosed subsidised network fee only). Includes HMAC-SHA256 Merchant API inspection, invoice management, Equinox Secure Storage credential persistence, and offline X-Webhook-Signature verification.
+   </description>
+
+   <copyright url="https://paymos.io">
+      Copyright (c) 2026 Paymos Labs. All rights reserved.
+   </copyright>
+
+   <license url="https://opensource.org/licenses/MIT">
+MIT License
+
+Copyright (c) 2026 Paymos Labs
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+   </license>
+
+   <url>
+      <update label="Paymos Eclipse Update Site" url="https://paymos-labs.github.io/eclipse-paymos/"/>
+   </url>
+
+   <requires>
+      <import plugin="org.eclipse.ui" version="3.118.0" match="greaterOrEqual"/>
+      <import plugin="org.eclipse.core.runtime" version="3.24.0" match="greaterOrEqual"/>
+      <import plugin="org.eclipse.equinox.security" version="1.3.0" match="greaterOrEqual"/>
+   </requires>
+
+   <plugin
+         id="io.paymos.eclipse.core"
+         version="1.0.0"/>
+
+   <plugin
+         id="io.paymos.eclipse.ui"
+         version="1.0.0"/>
+
+</feature>

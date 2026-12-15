@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?eclipse version="3.4"?>
+<plugin>
+   <extension point="org.eclipse.ui.views">
+      <category
+            id="io.paymos.eclipse.ui.category"
+            name="Paymos">
+      </category>
+      <view
+            category="io.paymos.eclipse.ui.category"
+            class="io.paymos.eclipse.ui.views.PaymosPaymentsView"
+            icon="icons/paymos-16.png"
+            id="io.paymos.eclipse.ui.views.PaymosPaymentsView"
+            name="Paymos Crypto Payments"
+            restorable="true">
+      </view>
+   </extension>
+   <extension point="org.eclipse.ui.preferencePages">
+      <page
+            class="io.paymos.eclipse.ui.preferences.PaymosPreferencePage"
+            id="io.paymos.eclipse.ui.preferences.PaymosPreferencePage"
+            name="Paymos Crypto Payments">
+      </page>
+   </extension>
+</plugin>

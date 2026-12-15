@@ -1,0 +1,20 @@
+Manifest-Version: 1.0
+Bundle-ManifestVersion: 2
+Bundle-Name: Paymos Crypto Payments UI
+Bundle-SymbolicName: io.paymos.eclipse.ui;singleton:=true
+Bundle-Version: 1.0.0
+Bundle-Vendor: Paymos Labs
+Bundle-Activator: io.paymos.eclipse.ui.Activator
+Bundle-ActivationPolicy: lazy
+Automatic-Module-Name: io.paymos.eclipse.ui
+Bundle-RequiredExecutionEnvironment: JavaSE-17
+Require-Bundle: io.paymos.eclipse.core;bundle-version="[1.0.0,2.0.0)",
+ org.eclipse.ui;bundle-version="3.118.0",
+ org.eclipse.swt;bundle-version="3.118.0",
+ org.eclipse.jface;bundle-version="3.24.0",
+ org.eclipse.core.runtime;bundle-version="3.24.0",
+ org.eclipse.equinox.security;bundle-version="1.3.0"
+Import-Package: org.osgi.framework;version="1.9.0"
+Export-Package: io.paymos.eclipse.ui;version="1.0.0",
+ io.paymos.eclipse.ui.preferences;version="1.0.0",
+ io.paymos.eclipse.ui.views;version="1.0.0"
